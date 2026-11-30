@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { QrType, ErrorCorrectionLevel, RecentQrItem } from '../types';
 import { RecentQrCodes } from './RecentQrCodes';
+import { AdSenseUnit } from './AdSenseUnit';
 
 interface ColorPreset {
   name: string;
@@ -504,6 +505,14 @@ export const QrGenerator: React.FC = () => {
             Create high-resolution custom QR codes for your website, Wi-Fi, text, or business cards in seconds. Download as high-quality PNG with zero watermark.
           </p>
         </div>
+
+        {/* Horizontal Top Ad (below title/description, above generator tool) */}
+        <AdSenseUnit
+          adClient="ca-pub-3303925381163304"
+          adSlot="9142973673"
+          adFormat="auto"
+          fullWidthResponsive={true}
+        />
 
         {/* Content Type Selector Tabs */}
         <div className="flex flex-wrap items-center justify-center gap-2 mb-8">
