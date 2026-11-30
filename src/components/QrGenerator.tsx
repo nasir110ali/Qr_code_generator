@@ -16,9 +16,11 @@ import {
   AlertTriangle,
   Sparkles,
   Share2,
-  Maximize2
+  Maximize2,
+  BookmarkPlus
 } from 'lucide-react';
-import { QrType, ErrorCorrectionLevel } from '../types';
+import { QrType, ErrorCorrectionLevel, RecentQrItem } from '../types';
+import { RecentQrCodes } from './RecentQrCodes';
 
 interface ColorPreset {
   name: string;
@@ -101,6 +103,10 @@ export const QrGenerator: React.FC = () => {
   const [copied, setCopied] = useState<boolean>(false);
   const [downloading, setDownloading] = useState<boolean>(false);
   const [generationError, setGenerationError] = useState<string | null>(null);
+  const [recentItems, setRecentItems] = useState<RecentQrItem[]>([]);
+  const [savedJustNow, setSavedJustNow] = useState<boolean>(false);
+
+  const STORAGE_KEY = 'quickqr_recent_qr_codes';
 
   // Computed QR raw payload
   const rawQrValue = useMemo(() => {
@@ -228,6 +234,8 @@ export const QrGenerator: React.FC = () => {
       });
 
       const dataUrl = exportCanvas.toDataURL('image/png');
+      saveToRecents(dataUrl);
+
       const link = document.createElement('a');
       const timestamp = new Date().toISOString().slice(0, 10);
       link.download = `quickqr-${activeTab}-${timestamp}.png`;
@@ -245,6 +253,7 @@ export const QrGenerator: React.FC = () => {
   // Download Handler (SVG)
   const handleDownloadSvg = async () => {
     try {
+      saveToRecents();
       const svgString = await QRCode.toString(rawQrValue, {
         type: 'svg',
         margin: margin,
@@ -283,6 +292,9 @@ export const QrGenerator: React.FC = () => {
         errorCorrectionLevel: errorCorrection,
       });
 
+      const dataUrl = exportCanvas.toDataURL('image/png');
+      saveToRecents(dataUrl);
+
       exportCanvas.toBlob(async (blob) => {
         if (!blob) return;
         try {
@@ -305,6 +317,166 @@ export const QrGenerator: React.FC = () => {
           setTimeout(() => setCopied(false), 2500);
         }
       });
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  // Load recent items from localStorage on mount
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (Array.isArray(parsed)) {
+          setRecentItems(parsed.slice(0, 5));
+        }
+      }
+    } catch (err) {
+      console.error('Failed to load recent QR codes from localStorage:', err);
+    }
+  }, []);
+
+  // Helper to save current QR code to recent list
+  const saveToRecents = (explicitDataUrl?: string, showFeedback = false) => {
+    const dataUrl = explicitDataUrl || qrDataUrl;
+    if (!dataUrl || !rawQrValue || generationError) return;
+
+    // Derive a clean, human-readable title
+    let title = 'QR Code';
+    if (activeTab === 'url') {
+      title = urlInput.replace(/^https?:\/\//i, '').replace(/\/$/, '') || 'Website Link';
+    } else if (activeTab === 'text') {
+      title = textInput.trim().slice(0, 24) || 'Plain Text';
+    } else if (activeTab === 'wifi') {
+      title = `Wi-Fi: ${wifiSsid.trim() || 'MyNetwork'}`;
+    } else if (activeTab === 'email') {
+      title = `Email: ${emailTo.trim() || 'Recipient'}`;
+    } else if (activeTab === 'phone') {
+      title = `Call: ${phoneNumber.trim() || 'Phone'}`;
+    } else if (activeTab === 'vcard') {
+      title = `Contact: ${vcardName.trim() || 'vCard'}`;
+    }
+
+    const newItem: RecentQrItem = {
+      id: `${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+      type: activeTab,
+      title,
+      rawValue: rawQrValue,
+      dataUrl,
+      fgColor,
+      bgColor,
+      timestamp: Date.now(),
+      metadata: {
+        url: urlInput,
+        text: textInput,
+        wifiSsid,
+        wifiPassword,
+        wifiEncryption,
+        wifiHidden,
+        emailTo,
+        emailSubject,
+        emailBody,
+        phoneNumber,
+        vcardName,
+        vcardPhone,
+        vcardEmail,
+        vcardOrg,
+      },
+    };
+
+    setRecentItems((prev) => {
+      // Avoid duplicate: check if same raw payload and colors
+      const filtered = prev.filter(
+        (it) => !(it.rawValue === newItem.rawValue && it.fgColor === newItem.fgColor && it.bgColor === newItem.bgColor)
+      );
+      const updated = [newItem, ...filtered].slice(0, 5);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+      } catch (err) {
+        console.error('Failed to save to localStorage:', err);
+      }
+      return updated;
+    });
+
+    if (showFeedback) {
+      setSavedJustNow(true);
+      setTimeout(() => setSavedJustNow(false), 2000);
+    }
+  };
+
+  // Debounced auto-save when user creates custom QR code
+  useEffect(() => {
+    // Only auto-save if user entered real content beyond the empty defaults
+    const isCustomized =
+      (activeTab === 'url' && urlInput.trim() !== 'https://' && urlInput.trim() !== 'https://example.com' && urlInput.trim().length > 8) ||
+      (activeTab === 'text' && textInput.trim().length > 0 && textInput.trim() !== 'Hello, world!') ||
+      (activeTab === 'wifi' && wifiSsid.trim().length > 0) ||
+      (activeTab === 'email' && emailTo.trim().length > 0) ||
+      (activeTab === 'phone' && phoneNumber.trim().length > 0) ||
+      (activeTab === 'vcard' && vcardName.trim().length > 0);
+
+    if (!isCustomized || !qrDataUrl || generationError) return;
+
+    const timer = setTimeout(() => {
+      saveToRecents(qrDataUrl);
+    }, 2000);
+
+    return () => clearTimeout(timer);
+  }, [rawQrValue, fgColor, bgColor, qrDataUrl]);
+
+  // Load a recent item back into editor
+  const handleLoadRecent = (item: RecentQrItem) => {
+    setActiveTab(item.type);
+    setFgColor(item.fgColor);
+    setBgColor(item.bgColor);
+
+    if (item.metadata) {
+      if (item.metadata.url !== undefined) setUrlInput(item.metadata.url);
+      if (item.metadata.text !== undefined) setTextInput(item.metadata.text);
+      if (item.metadata.wifiSsid !== undefined) setWifiSsid(item.metadata.wifiSsid);
+      if (item.metadata.wifiPassword !== undefined) setWifiPassword(item.metadata.wifiPassword);
+      if (item.metadata.wifiEncryption !== undefined) setWifiEncryption(item.metadata.wifiEncryption);
+      if (item.metadata.wifiHidden !== undefined) setWifiHidden(item.metadata.wifiHidden);
+      if (item.metadata.emailTo !== undefined) setEmailTo(item.metadata.emailTo);
+      if (item.metadata.emailSubject !== undefined) setEmailSubject(item.metadata.emailSubject);
+      if (item.metadata.emailBody !== undefined) setEmailBody(item.metadata.emailBody);
+      if (item.metadata.phoneNumber !== undefined) setPhoneNumber(item.metadata.phoneNumber);
+      if (item.metadata.vcardName !== undefined) setVcardName(item.metadata.vcardName);
+      if (item.metadata.vcardPhone !== undefined) setVcardPhone(item.metadata.vcardPhone);
+      if (item.metadata.vcardEmail !== undefined) setVcardEmail(item.metadata.vcardEmail);
+      if (item.metadata.vcardOrg !== undefined) setVcardOrg(item.metadata.vcardOrg);
+    } else {
+      // Fallback if metadata not present
+      if (item.type === 'url') setUrlInput(item.rawValue);
+      else if (item.type === 'text') setTextInput(item.rawValue);
+    }
+
+    // Scroll smoothly to top of generator
+    const genElem = document.getElementById('generator');
+    if (genElem) {
+      genElem.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  // Delete individual recent item
+  const handleDeleteRecent = (id: string) => {
+    setRecentItems((prev) => {
+      const updated = prev.filter((it) => it.id !== id);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+      } catch (err) {
+        console.error(err);
+      }
+      return updated;
+    });
+  };
+
+  // Clear all recent items
+  const handleClearRecent = () => {
+    setRecentItems([]);
+    try {
+      localStorage.removeItem(STORAGE_KEY);
     } catch (err) {
       console.error(err);
     }
@@ -924,6 +1096,27 @@ export const QrGenerator: React.FC = () => {
                     <span>Download SVG</span>
                   </button>
                 </div>
+
+                {/* Save to Recents button */}
+                <button
+                  type="button"
+                  onClick={() => saveToRecents(undefined, true)}
+                  disabled={Boolean(generationError)}
+                  className="w-full flex items-center justify-center gap-1.5 py-2 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 font-semibold text-xs rounded-xl transition-colors cursor-pointer disabled:opacity-50"
+                  title="Bookmark and save to your recent QR codes below"
+                >
+                  {savedJustNow ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-emerald-600" />
+                      <span className="text-emerald-700">Saved to Recent Codes!</span>
+                    </>
+                  ) : (
+                    <>
+                      <BookmarkPlus className="w-3.5 h-3.5 text-blue-600" />
+                      <span>Save to Recent Codes</span>
+                    </>
+                  )}
+                </button>
               </div>
 
               {/* Feature bullet checklist */}
@@ -959,6 +1152,14 @@ export const QrGenerator: React.FC = () => {
             </div>
           </div>
         </div>
+
+        {/* Recent QR Codes Section (Last 5 Local Storage) */}
+        <RecentQrCodes
+          items={recentItems}
+          onLoadItem={handleLoadRecent}
+          onDeleteItem={handleDeleteRecent}
+          onClearAll={handleClearRecent}
+        />
       </div>
     </section>
   );

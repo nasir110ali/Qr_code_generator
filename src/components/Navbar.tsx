@@ -38,6 +38,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenPage }) => {
             <a href="#generator" className="hover:text-blue-600 transition-colors">
               Generator
             </a>
+            <a href="#recent-codes" className="hover:text-blue-600 transition-colors">
+              Recent Codes
+            </a>
             <a href="#how-it-works" className="hover:text-blue-600 transition-colors">
               How It Works
             </a>
@@ -92,6 +95,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenPage }) => {
             className="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100"
           >
             QR Generator
+          </a>
+          <a
+            href="#recent-codes"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100"
+          >
+            Recent QR Codes
           </a>
           <a
             href="#how-it-works"
