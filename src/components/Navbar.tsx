@@ -14,7 +14,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenPage }) => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
+<<<<<<< HEAD
           <a href="/" className="flex items-center gap-2.5 group" aria-label="QuickQR home">
+=======
+          <a href="#" className="flex items-center gap-2.5 group">
+>>>>>>> 5bdf634229545213c7c1498c2adb5771b4395ab0
             <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-700 to-indigo-500 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
               <QrCode className="w-6 h-6" />
             </div>

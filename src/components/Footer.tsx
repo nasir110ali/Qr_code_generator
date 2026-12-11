@@ -22,11 +22,19 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPage }) => {
               <span>QuickQR</span>
             </div>
             <p className="text-xs text-slate-400 leading-relaxed">
+<<<<<<< HEAD
               Create QR codes for links, text, Wi-Fi and contact details. Customize colors and download PNG images for your projects.
             </p>
             <div className="flex items-center gap-2 text-xs text-slate-400 pt-1">
               <Lock className="w-3.5 h-3.5 text-emerald-400" />
               <span>QR generation in your browser</span>
+=======
+              Fast, free, and private QR code generator. Create high-resolution custom color QR codes for digital displays and physical prints.
+            </p>
+            <div className="flex items-center gap-2 text-xs text-slate-400 pt-1">
+              <Lock className="w-3.5 h-3.5 text-emerald-400" />
+              <span>100% Client-Side Privacy</span>
+>>>>>>> 5bdf634229545213c7c1498c2adb5771b4395ab0
             </div>
           </div>
 
@@ -70,10 +78,18 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPage }) => {
                   How QR Codes Work
                 </a>
               </li>
+<<<<<<< HEAD
               <li><a href="#faq" className="hover:text-white transition-colors">Frequently Asked Questions</a></li>
               <li><a href="/how-qr-codes-work" className="hover:text-white transition-colors">How QR Codes Work</a></li>
               <li><a href="/create-a-qr-code" className="hover:text-white transition-colors">Create a QR Code</a></li>
               <li><a href="/qr-code-best-practices" className="hover:text-white transition-colors">QR Code Best Practices</a></li>
+=======
+              <li>
+                <a href="#faq" className="hover:text-white transition-colors">
+                  Frequently Asked Questions
+                </a>
+              </li>
+>>>>>>> 5bdf634229545213c7c1498c2adb5771b4395ab0
               <li>
                 <button
                   onClick={() => onOpenPage('about')}
