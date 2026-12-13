@@ -9,7 +9,6 @@ interface FaqItem {
 const FAQ_DATA: FaqItem[] = [
   {
     question: "Is this QR code generator truly free to use?",
-<<<<<<< HEAD
     answer: "QuickQR can be used without creating an account or paying a fee. The generator lets you create QR images for personal or business use. Please check the current site terms for the conditions that apply to your use."
   },
   {
@@ -31,29 +30,6 @@ const FAQ_DATA: FaqItem[] = [
   {
     question: "Is my personal data or entered URL saved or tracked?",
     answer: "QR generation is performed in your browser. The app also saves up to five recent QR items in your browser local storage so you can reopen them. Depending on the QR type, saved items may include the encoded text, URL, Wi-Fi or contact details. You can clear these items from the Recent Codes section or browser site settings. Avoid saving sensitive information on a shared device."
-=======
-    answer: "Yes, QuickQR is 100% free with no hidden paywalls, no watermark, and no credit card required. You can generate unlimited QR codes for both personal and commercial purposes."
-  },
-  {
-    question: "Do the generated QR codes ever expire?",
-    answer: "No. QuickQR creates static QR codes where your content (e.g., URL or text) is encoded directly into the pattern of black and white squares. Because there is no intermediary redirect server, the QR code will work perpetually as long as the destination URL remains active."
-  },
-  {
-    question: "Can I choose custom colors for my QR code?",
-    answer: "Absolutely! You can customize both the foreground (pattern) color and the background color using our curated palette presets or your own custom HEX color picker. We also advise keeping high contrast (dark foreground on light background) for reliable scanning across all camera models."
-  },
-  {
-    question: "How do I download the QR code as PNG?",
-    answer: "Once you enter your text or URL, the QR code is generated instantly. Simply click the 'Download PNG' button. You can also pick resolutions from 256px up to 2048px for professional high-definition printing."
-  },
-  {
-    question: "Can I use these QR codes on business cards and printed menus?",
-    answer: "Yes! Thousands of users print QuickQR codes on business cards, restaurant menus, product packaging, flyers, and event tickets. For printed materials, we recommend downloading at 1024px or 2048px resolution and leaving at least 2cm × 2cm (0.8in × 0.8in) physical dimensions."
-  },
-  {
-    question: "Is my personal data or entered URL saved or tracked?",
-    answer: "No. All QR code generation is performed locally in your web browser using client-side JavaScript. Your text, passwords, Wi-Fi credentials, and links are never transmitted to our servers or stored in any database."
->>>>>>> 5bdf634229545213c7c1498c2adb5771b4395ab0
   },
   {
     question: "Why is my QR code not scanning?",
