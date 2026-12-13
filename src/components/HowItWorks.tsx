@@ -15,11 +15,7 @@ export const HowItWorks: React.FC = () => {
             How QR Codes Work
           </h2>
           <p className="mt-3 text-slate-600 text-sm sm:text-base">
-<<<<<<< HEAD
             QR stands for “Quick Response.” The format was developed in 1994 as a two-dimensional barcode that can encode information across a grid of dark and light modules. A compatible camera or scanner detects the pattern and decodes the information.
-=======
-            QR stands for &quot;Quick Response&quot;. Invented in 1994, these two-dimensional barcodes store hundreds of times more information than classic horizontal barcodes and decode in milliseconds.
->>>>>>> 5bdf634229545213c7c1498c2adb5771b4395ab0
           </p>
         </div>
 
@@ -33,11 +29,7 @@ export const HowItWorks: React.FC = () => {
               1. Finder Patterns
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-<<<<<<< HEAD
               Three large square finder patterns help a scanner locate the symbol and estimate its orientation and scale. The scanner uses these patterns together with other structural features to interpret the grid.
-=======
-              The three large square targets in the corners tell phone cameras where the code begins, its scale, and exact rotational orientation—even if scanned upside down or at an angle.
->>>>>>> 5bdf634229545213c7c1498c2adb5771b4395ab0
             </p>
           </div>
 
@@ -49,11 +41,7 @@ export const HowItWorks: React.FC = () => {
               2. Binary Data Matrix
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-<<<<<<< HEAD
               Your URL or text is converted into binary data (0s and 1s). The encoded data and error-correction information are arranged in the QR symbol according to the QR Code format. The dark and light modules represent the resulting bit pattern.
-=======
-              Your URL or text is converted into binary data (0s and 1s). Black squares signify binary 1 and light spaces represent 0, forming an efficient compact 2D grid.
->>>>>>> 5bdf634229545213c7c1498c2adb5771b4395ab0
             </p>
           </div>
 
@@ -65,11 +53,7 @@ export const HowItWorks: React.FC = () => {
               3. Error Correction
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-<<<<<<< HEAD
               Using mathematical Reed-Solomon algorithms, backup parity blocks are woven into the code. This adds recovery information that can help a scanner read a partly damaged or obscured code. The amount recoverable depends on the selected correction level and the type and location of damage.
-=======
-              Using mathematical Reed-Solomon algorithms, backup parity blocks are woven into the code. This enables scanners to reconstruct 100% of data even if up to 30% is scratched or smudged.
->>>>>>> 5bdf634229545213c7c1498c2adb5771b4395ab0
             </p>
           </div>
 
@@ -81,11 +65,7 @@ export const HowItWorks: React.FC = () => {
               4. Quiet Zone Margin
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-<<<<<<< HEAD
               The blank border surrounding the code isolates the barcode modules from adjacent text, patterns, or graphic backgrounds, helping scanners distinguish the symbol from nearby content.
-=======
-              The blank border surrounding the code isolates the barcode modules from adjacent text, patterns, or graphic backgrounds, ensuring immediate camera lock-on.
->>>>>>> 5bdf634229545213c7c1498c2adb5771b4395ab0
             </p>
           </div>
         </div>

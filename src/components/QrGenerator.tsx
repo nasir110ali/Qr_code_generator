@@ -21,10 +21,6 @@ import {
 } from 'lucide-react';
 import { QrType, ErrorCorrectionLevel, RecentQrItem } from '../types';
 import { RecentQrCodes } from './RecentQrCodes';
-<<<<<<< HEAD
-=======
-import { AdSenseUnit } from './AdSenseUnit';
->>>>>>> 5bdf634229545213c7c1498c2adb5771b4395ab0
 
 interface ColorPreset {
   name: string;
@@ -509,17 +505,6 @@ export const QrGenerator: React.FC = () => {
           </p>
         </div>
 
-<<<<<<< HEAD
-=======
-        {/* Horizontal Top Ad (below title/description, above generator tool) */}
-        <AdSenseUnit
-          adClient="ca-pub-3303925381163304"
-          adSlot="9142973673"
-          adFormat="auto"
-          fullWidthResponsive={true}
-        />
-
->>>>>>> 5bdf634229545213c7c1498c2adb5771b4395ab0
         {/* Content Type Selector Tabs */}
         <div className="flex flex-wrap items-center justify-center gap-2 mb-8">
           <button
